@@ -12,12 +12,16 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
 
 COLORS_CSS = os.path.expanduser("~/.config/waybar/colors.css")
 INTERVAL = 1
+# Waybar inherits Hyprland's PATH, which lacks ~/.local/bin, so a bare "herdr"
+# is only found when waybar was started from a shell.
+HERDR = shutil.which("herdr") or os.path.expanduser("~/.local/bin/herdr")
 # These three must match the custom/herdr#N modules in the waybar config.
 SLOTS = 10
 SIGNAL = 8
@@ -44,7 +48,7 @@ def theme():
 
 def snapshot():
     try:
-        out = subprocess.run(["herdr", "api", "snapshot"], capture_output=True,
+        out = subprocess.run([HERDR, "api", "snapshot"], capture_output=True,
                              text=True, timeout=3, check=True).stdout
         result = json.loads(out)["result"]
         return result.get("snapshot", result)
@@ -181,7 +185,7 @@ def focus(number):
             hyprctl("dispatch", "togglespecialworkspace", workspace.split(":", 1)[1])
         return
     if pane:
-        subprocess.run(["herdr", "agent", "focus", pane],
+        subprocess.run([HERDR, "agent", "focus", pane],
                        capture_output=True, timeout=3)
     if not in_front:
         hyprctl("dispatch", "focuswindow", f"address:{window['address']}")
