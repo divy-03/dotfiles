@@ -16,6 +16,7 @@
         "custom/special-spotify",
         "custom/special-gpt",
         "custom/special-obsidian",
+        "group/herdr",
     ],
     "modules-center": [
         "clock",
@@ -87,6 +88,100 @@
             "4": [],
             "5": []
         }
+    },
+    // One clickable status dot per Herdr agent. The feed shows nothing itself:
+    // it writes each slot's contents and signals them (signal 8). Slots without
+    // an agent are empty, and so hidden. See Scripts/herdr-waybar.py.
+    "group/herdr": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/herdr-feed",
+            "custom/herdr#1",
+            "custom/herdr#2",
+            "custom/herdr#3",
+            "custom/herdr#4",
+            "custom/herdr#5",
+            "custom/herdr#6",
+            "custom/herdr#7",
+            "custom/herdr#8",
+            "custom/herdr#9",
+            "custom/herdr#10"
+        ]
+    },
+    "custom/herdr-feed": {
+        "format": "{}",
+        "exec": "$HOME/.config/hypr/Scripts/herdr-waybar.py",
+        "restart-interval": 5
+    },
+    "custom/herdr#1": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/1.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 1"
+    },
+    "custom/herdr#2": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/2.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 2"
+    },
+    "custom/herdr#3": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/3.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 3"
+    },
+    "custom/herdr#4": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/4.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 4"
+    },
+    "custom/herdr#5": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/5.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 5"
+    },
+    "custom/herdr#6": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/6.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 6"
+    },
+    "custom/herdr#7": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/7.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 7"
+    },
+    "custom/herdr#8": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/8.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 8"
+    },
+    "custom/herdr#9": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/9.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 9"
+    },
+    "custom/herdr#10": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "cat \"$XDG_RUNTIME_DIR/herdr-waybar/10.json\" 2>/dev/null",
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/Scripts/herdr-waybar.py focus 10"
     },
     "custom/special-spotify": {
         "format": "",

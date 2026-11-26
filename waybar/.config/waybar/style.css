@@ -111,6 +111,7 @@ window#waybar.hidden {
 #custom-swaync,
 #custom-rgb,
 #custom-netspeed,
+#herdr,
 #player,
 #custom-special-spotify,
 #custom-special-gpt,
@@ -160,6 +161,38 @@ window#waybar.hidden {
   padding-left: 0px;
   border-radius: 0px 8px 8px 0px;
   color: @mauve;
+}
+
+/* The robot glyph is wider than its advance and spills to the right, so it
+   needs extra room there to sit centred between its neighbours. */
+#custom-special-gpt {
+  padding-right: 13px;
+}
+
+/* Like #player, the pill belongs to the group. It has no padding of its own, so
+   it takes no width when every slot is hidden. */
+#herdr {
+  margin-left: 10px;
+  padding: 0 3px;
+  border-radius: 8px;
+}
+
+#custom-herdr {
+  font-family: JetBrainsMono Nerd Font;
+  font-size: 11px;
+  font-weight: bold;
+  color: @text;
+  padding: 0 5px;
+  margin: 2px 1px;
+  border-radius: 5px;
+}
+
+#custom-herdr.focused {
+  background-color: @surface1;
+}
+
+#custom-herdr:hover {
+  background-color: @surface0;
 }
 
 #custom-launcher {

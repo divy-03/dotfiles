@@ -38,7 +38,7 @@ PanelWindow {
     implicitHeight: shell.pillTop + shell.pillH + 8 + pop.implicitHeight + 10
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.namespace: "bar-player"
     visible: players.length > 0 && shell.visibleBar
 

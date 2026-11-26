@@ -5,7 +5,7 @@ import Quickshell.Io
 
 // Floating pills that sit either side of waybar's clock: the media player and
 // CPU/RAM. Hovering either one opens an animated popup.
-//   qs -c bar ipc call bar toggle|show|hide
+//   qs -c bar ipc call bar toggle|reveal|hide
 ShellRoot {
     id: root
     property bool visibleBar: true
@@ -31,7 +31,7 @@ ShellRoot {
     IpcHandler {
         target: "bar"
         function toggle(): void { root.visibleBar = !root.visibleBar }
-        function show(): void { root.visibleBar = true }
+        function reveal(): void { root.visibleBar = true }
         function hide(): void { root.visibleBar = false }
     }
 
